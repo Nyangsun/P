@@ -65,11 +65,13 @@ body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
 <dialog aria-label="전체 일러스트" class="place-lightbox" id="characterLightbox"><button aria-label="닫기" class="place-lightbox-close" type="button">×</button><figure><img alt="" id="characterFullImage"><figcaption id="characterFullCaption"></figcaption></figure></dialog>
 <script>
 const BASE='https://cdn.jsdelivr.net/gh/Nyangsun/P@main/';
-const image=(code,num)=>code==='AA'&&Number(num)===9?'https://raw.githubusercontent.com/Nyangsun/P/refs/heads/main/AA9.webp':`${BASE}${code}${num}.webp`;
+const refreshedImages=new Set(['IT9.webp','IO9.webp','SP9.webp','FR9.webp']);
+const imageRevision='20261205';
+const image=(code,num)=>{const filename=`${code}${num}.webp`;if(refreshedImages.has(filename))return `https://raw.githubusercontent.com/Nyangsun/P/refs/heads/main/${filename}?v=${imageRevision}`;return filename==='AA9.webp'?'https://raw.githubusercontent.com/Nyangsun/P/refs/heads/main/AA9.webp':`${BASE}${filename}`;};
 function handleImageError(img){
   const filename=img.dataset.filename || img.src.split('/').pop().split('?')[0];
   img.dataset.filename=filename;
-  const tries=filename==='AA9.webp'?[`https://raw.githubusercontent.com/Nyangsun/P/main/${filename}`,`${BASE}${filename}?v=20261202`]:[
+  const tries=refreshedImages.has(filename)?[`${BASE}${filename}?v=${imageRevision}`,`https://raw.githubusercontent.com/Nyangsun/P/main/${filename}?v=${imageRevision}`]:filename==='AA9.webp'?[`https://raw.githubusercontent.com/Nyangsun/P/main/${filename}`,`${BASE}${filename}?v=20261202`]:[
     `https://raw.githubusercontent.com/Nyangsun/P/refs/heads/main/${filename}`,
     `https://raw.githubusercontent.com/Nyangsun/P/main/${filename}`
   ];
